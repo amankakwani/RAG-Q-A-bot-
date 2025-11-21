@@ -32,10 +32,10 @@ def create_vector_store(docs, api_key):
     """
     Splits documents and creates a Chroma vector store.
     """
-    text_splitter = RecursiveCharacterTextSplitter(chunk_size=1000, chunk_overlap=200)
+    text_splitter = RecursiveCharacterTextSplitter(chunk_size=4000, chunk_overlap=400)
     splits = text_splitter.split_documents(docs)
     
-    embeddings = GoogleGenerativeAIEmbeddings(model="models/embedding-001", google_api_key=api_key)
+    embeddings = GoogleGenerativeAIEmbeddings(model="models/text-embedding-004", google_api_key=api_key)
     
     # Create a vector store in memory (or persist it if needed, here we keep it simple for the session)
     vectorstore = Chroma.from_documents(documents=splits, embedding=embeddings)
@@ -45,7 +45,7 @@ def get_rag_chain(vectorstore, api_key):
     """
     Creates a RAG chain using the vector store and Gemini.
     """
-    llm = ChatGoogleGenerativeAI(model="gemini-1.5-pro", google_api_key=api_key, temperature=0.3)
+    llm = ChatGoogleGenerativeAI(model="gemini-2.0-flash", google_api_key=api_key, temperature=0.3)
     
     retriever = vectorstore.as_retriever()
     
